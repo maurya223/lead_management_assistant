@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leads</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Search form */
+    form {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    form input[type="text"] {
+      padding: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    form input[type="text"]:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0,123,255,0.4);
+      outline: none;
+    }
+
+    form button {
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background: #0056b3;
+    }
+
+    /* Action links */
+    .actions {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .actions a {
+      display: inline-block;
+      margin: 0 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    .actions a:first-child {
+      background: #28a745;
+    }
+
+    .actions a:first-child:hover {
+      background: #1e7e34;
+    }
+
+    .actions a:last-child {
+      background: #17a2b8;
+    }
+
+    .actions a:last-child:hover {
+      background: #117a8b;
+    }
+
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #007bff;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    table tr:hover {
+      background: #f1f5ff;
+    }
+
+    /* Edit/Delete links */
+    .table-actions a {
+      margin: 0 5px;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      font-size: 13px;
+      transition: background 0.3s;
+    }
+
+    .table-actions a:first-child {
+      background: #ffc107;
+    }
+    .table-actions a:first-child:hover {
+      background: #e0a800;
+    }
+
+    .table-actions a:last-child {
+      background: #dc3545;
+    }
+    .table-actions a:last-child:hover {
+      background: #b21f2d;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Leads</h1>
+
+  <!-- Search -->
+  <form method="get">
+    <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Top Actions -->
+  <div class="actions">
+    <a href="{% url 'lead_create' %}">➕ Add New Lead</a>
+    <a href="{% url 'export_csv' %}">⬇ Export CSV</a>
+  </div>
+
+  <!-- Lead Table -->
+  <table>
+    <tr>
+      <th>Name</th><th>Email</th><th>Phone</th>
+      <th>Budget</th><th>Source</th><th>Status</th><th>Actions</th>
+    </tr>
+    {% for lead in leads %}
+    <tr>
+      <td>{{ lead.name }}</td>
+      <td>{{ lead.email }}</td>
+      <td>{{ lead.phone }}</td>
+      <td>{{ lead.budget }}</td>
+      <td>{{ lead.source }}</td>
+      <td>{{ lead.status }}</td>
+      <td class="table-actions">
+        <a href="{% url 'lead_update' lead.id %}">Edit</a>
+        <a href="{% url 'lead_delete' lead.id %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>

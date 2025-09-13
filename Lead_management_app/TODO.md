@@ -1,0 +1,1 @@
+- [x] Add redirect for root URL in Lead_management_app/Lead_management_app/urls.py
